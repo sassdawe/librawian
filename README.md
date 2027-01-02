@@ -6,42 +6,19 @@ upload is involved.
 
 ## Install and run
 
-Requires Python 3.10+ with Tk, a webcam, and (for live insertion) desktop Microsoft
-Excel. Excel Online is not supported.
+**Windows only.** Requires Windows 10/11 (x64), the .NET 10 Desktop Runtime, a
+webcam, and desktop Microsoft Excel for live insertion (Excel Online is not
+supported). Clipboard mode works without Excel.
 
-**Windows (first supported platform):** install Python from python.org, including
-Tcl/Tk and pip. In PowerShell, from your downloaded checkout:
+Build and run from a checkout with the .NET 10 SDK:
 
 ```powershell
-py -m venv .venv
-.\.venv\Scripts\python -m pip install .
-.\.venv\Scripts\python -m librawian
+dotnet run --project src/Librawian
 ```
 
-If the barcode decoder reports a missing DLL, install the Microsoft Visual C++
-2013 Redistributable (x64 for 64-bit Python, x86 for 32-bit Python), required by
-pyzbar's bundled Windows ZBar DLLs. Enable desktop camera access in Windows
-Settings → Privacy & security → Camera.
-
-**macOS:** install Python with Tk support (the python.org installer includes Tk),
-desktop Excel, and ZBar (`brew install zbar`). Then:
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install .
-.venv/bin/python -m librawian
-```
-
-Allow camera access and automation of Microsoft Excel when macOS prompts.
-On Apple Silicon, use a native Python and matching Homebrew installation.
-
-**Linux:** the scanner and clipboard mode work; live Excel automation is
-Windows/macOS only. On Debian/Ubuntu install `python3-venv python3-tk libzbar0`
-with apt, then use the macOS Python commands above. Paste into your spreadsheet
-manually with Ctrl+V. Keep Librawian open while using its clipboard.
-
-The installation also provides a `librawian` desktop command in the virtual
-environment's scripts directory. No Excel add-in is required.
+Or publish a standalone folder: `dotnet publish src/Librawian -c Release`.
+Enable desktop camera access in Windows Settings → Privacy & security → Camera.
+No Excel add-in is required.
 
 ## Scan into your existing book list
 
@@ -72,19 +49,18 @@ only when ready to fill the next row. Multiple distinct book barcodes in one
 frame are ignored; show just one. Retail barcodes, invalid checksums, ISBN-10
 text, and 9790 music identifiers are not accepted.
 
-**Clipboard mode** is available on every platform: each new ISBN replaces the
+**Clipboard mode** needs no Excel: each new ISBN replaces the
 clipboard, without writing to Excel or advancing a spreadsheet selection.
 Paste each scan before showing the next book. The last ISBN is also displayed
 in a selectable text field.
 
 ## Development checks
 
-After installing the app, run the built-in unittest suite:
-
 ```sh
-python -m unittest discover -s tests -v
+dotnet test tests/Librawian.Tests
 ```
 
-Core and Excel-adapter tests use no camera or Excel installation. UI tests
-require Tk and a display (or `xvfb-run` on Linux). Actual camera capture and
-live Excel insertion must also be checked on the target Windows/macOS machine.
+Core (ISBN, repeat suppression) and Excel write-rule tests need no camera or
+Excel and run on any OS. The WPF app builds on Windows (or elsewhere with
+`EnableWindowsTargeting`); camera capture and live Excel insertion must be
+checked on a Windows machine.

@@ -1,0 +1,26 @@
+<Window x:Class="Librawian.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Librawian — book ISBN scanner" Width="700" Height="720"
+        Closing="Window_Closing">
+    <StackPanel Margin="12">
+        <ComboBox x:Name="ModePicker" SelectedIndex="0">
+            <ComboBoxItem Content="Excel" />
+            <ComboBoxItem Content="Clipboard" />
+        </ComboBox>
+        <Button x:Name="ConnectButton" Content="Use selected Excel cell" Margin="0,4" Click="Connect_Click" />
+        <TextBlock x:Name="Destination" TextWrapping="Wrap"
+                   Text="Excel: select the first empty ISBN cell, then connect." />
+        <StackPanel Orientation="Horizontal" Margin="0,8">
+            <TextBlock Text="Camera index:" VerticalAlignment="Center" />
+            <TextBox x:Name="CameraIndex" Text="0" Width="40" Margin="4,0" />
+            <Button x:Name="StartButton" Content="Start" Padding="12,2" Margin="4,0" Click="Start_Click" />
+            <Button Content="Stop" Padding="12,2" Click="Stop_Click" />
+            <Button Content="Allow same ISBN again" Padding="12,2" Margin="24,0,0,0" Click="Repeat_Click" />
+        </StackPanel>
+        <Image x:Name="Preview" Height="480" Stretch="Uniform" />
+        <TextBox x:Name="Latest" IsReadOnly="True" Margin="0,8" />
+        <TextBlock x:Name="Status" TextWrapping="Wrap"
+                   Text="Ready. Clipboard mode copies each scan for manual paste." />
+    </StackPanel>
+</Window>
